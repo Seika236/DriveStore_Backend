@@ -1,0 +1,32 @@
+model User {
+  id               Int                @id @default(autoincrement())
+  email            String             @unique
+  profile          Profile?
+  name             String             @default("Noname")
+  password         String
+  isActive         Boolean            @default(false)
+  createdAt        DateTime           @default(now()) @map("created_at")
+  nickname         String             @default("User")
+  address          Address?
+  telephone        String?
+  role             Role[]
+  rating           Rating[]
+  announcements    Announcements[]
+  userArticleLikes UserArticleLikes[]
+  userArticleViews UserArticleViews[]
+  userListingViews UserListingViews[]
+  userQuestions    UserQuestions[]
+  userPostLikes    UserPostLikes[]
+  userPostViews    UserPostViews[]
+  postComments     PostComments[]
+  buyerRooms       Rooms[]            @relation("BuyerRelation")
+  sellerRooms      Rooms[]            @relation("SellerRelation")
+  messages         Messages[]
+  articleComments  ArticleComments[]
+  token            Token?             @relation
+  activationLink   ActivationLink?    @relation
+  settings         Settings?          @relation
+  favorits         Favorites[]
+  age              String?
+  about            String?
+}

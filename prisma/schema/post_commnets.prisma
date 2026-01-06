@@ -1,0 +1,14 @@
+model PostComments {
+  id        Int            @id @default(autoincrement())
+  user      User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId    Int            @map("user_id")
+  post      Posts          @relation(fields: [postId], references: [id])
+  postId    Int            @map("post_id")
+  createdAt DateTime       @default(now()) @map("created_at")
+  comment   String
+  parentId  Int?           @map("parent_id")
+  parent    PostComments?  @relation("PostComments", fields: [parentId], references: [id], onDelete: Cascade)
+  children  PostComments[] @relation("PostComments")
+
+  @@map("post_comments")
+}

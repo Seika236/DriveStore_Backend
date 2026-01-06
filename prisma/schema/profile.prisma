@@ -1,0 +1,8 @@
+model Profile {
+  id         Int        @id @default(autoincrement())
+  profileImg String?    @map("profile_img")
+  user       User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId     Int        @unique @map("user_id")
+  articles   Articles[]
+  posts      Posts[]
+}

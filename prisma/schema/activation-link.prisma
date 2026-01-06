@@ -1,0 +1,7 @@
+model ActivationLink {
+  userId Int    @id @unique
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  link   String
+
+  @@map("activaton_link")
+}

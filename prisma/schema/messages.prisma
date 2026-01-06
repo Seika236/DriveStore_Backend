@@ -1,0 +1,12 @@
+model Messages {
+  id        Int      @id() @default(autoincrement())
+  message   String
+  room      Rooms    @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  roomId    Int      @map("buyer_id")
+  createdAt DateTime @default(now())
+  author    User     @relation(fields: [authorId], references: [id])
+  authorId  Int      @map("author_id")
+  isViewed  Boolean  @default(false)
+
+  @@map("messages")
+}

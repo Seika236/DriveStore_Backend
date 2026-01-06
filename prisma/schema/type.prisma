@@ -1,0 +1,10 @@
+model Types {
+  id Int @id @default(autoincrement())
+  name String @unique
+  listings Listings[]
+  brands Brands[]
+  category Categories @relation(fields: [categoryId], references: [id])
+  categoryId Int
+
+@@map("types")
+}

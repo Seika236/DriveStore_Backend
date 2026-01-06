@@ -1,0 +1,9 @@
+model UserPostViews {
+  user   User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId Int   @map("user_id")
+  posts  Posts @relation(fields: [postId], references: [id])
+  postId Int   @map("article_id")
+
+  @@id([userId, postId])
+  @@map("user_post_views")
+}

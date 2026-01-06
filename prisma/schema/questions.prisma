@@ -1,0 +1,8 @@
+model Questions {
+  survey       Survey          @relation(fields: [surveyId], references: [id], onDelete: Cascade)
+  surveyId     Int
+  name         String
+  userQuestion UserQuestions[]
+
+  @@id([surveyId, name])
+}

@@ -1,0 +1,8 @@
+model LisitngImages {
+  id         Int      @id @default(autoincrement())
+  listing    Listings @relation(fields: [listingId], references: [id], onDelete: Cascade)
+  listingId  Int      @map("listing_id")
+  image_name String   @map("imageName")
+
+  @@map("listing_images")
+}

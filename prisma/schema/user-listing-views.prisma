@@ -1,0 +1,9 @@
+model UserListingViews {
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId    Int      @map("user_id")
+  listing   Listings @relation(fields: [listingId], references: [id], onDelete: Cascade)
+  listingId Int      @map("article_id")
+
+  @@id([userId, listingId])
+  @@map("user_listing_views")
+}

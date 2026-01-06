@@ -1,0 +1,10 @@
+model Brands {
+  id         Int          @id @default(autoincrement())
+  name       String       @unique
+  types      Types[]
+  categories Categories[]
+  listings   Listings[]
+  totalCars  Int          @default(0) @map("total_cars")
+
+  @@map("brands")
+}

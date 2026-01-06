@@ -1,0 +1,8 @@
+model PostsImages {
+  id         Int    @id @default(autoincrement())
+  posts      Posts  @relation(fields: [postsId], references: [id], onDelete: Cascade)
+  postsId    Int    @map("posts_id")
+  image_name String
+
+  @@map("posts_images")
+}

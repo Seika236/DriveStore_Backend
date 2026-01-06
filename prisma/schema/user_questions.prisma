@@ -1,0 +1,11 @@
+model UserQuestions {
+  question         Questions @relation(fields: [questionSurveyId, questionName], references: [surveyId, name], onDelete: Cascade)
+  questionSurveyId Int       @map("question_survey_id")
+  questionName     String    @map("question_name")
+  user             User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId           Int       @map("user_id")
+
+  @@id([questionSurveyId, userId, questionName])
+  @@unique([questionSurveyId, userId])
+  @@map("user_questions")
+}

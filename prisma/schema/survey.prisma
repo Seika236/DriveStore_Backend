@@ -1,0 +1,7 @@
+model Survey {
+  id        Int         @id @default(autoincrement())
+  title     String
+  questions Questions[]
+  total     Int         @default(0)
+  posts     Posts?
+}

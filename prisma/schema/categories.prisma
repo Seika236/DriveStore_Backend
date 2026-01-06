@@ -1,0 +1,9 @@
+model Categories {
+  id Int  @id @default(autoincrement())
+  name String @unique
+  type Types[]
+  brand Brands[]
+  listings Listings[]
+
+  @@map("categories")
+}

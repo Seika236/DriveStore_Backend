@@ -1,0 +1,22 @@
+model Posts {
+  id            Int             @id @default(autoincrement())
+  profile       Profile         @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  profileId     Int
+  title         String
+  description   String
+  type          String          @default("post")
+  totalLikes    Int             @default(0) @map("total_likes")
+  totalViews    Int             @default(0) @map("total_views")
+  postsImages   PostsImages[]
+  postComments  PostComments[]
+  userPostLikes UserPostLikes[]
+  userPostViews UserPostViews[]
+  createdAt     DateTime        @default(now()) @map("create_at")
+  transport     Transport       @relation(fields: [transportId], references: [id])
+  transportId   Int             @map("transport_id")
+  header        Header          @relation(fields: [headerId], references: [id])
+  headerId      Int             @map("header_id")
+  survey        Survey?         @relation(fields: [surveyId], references: [id])
+  surveyId      Int?            @unique @map("survey_id")
+  isPublic      Boolean         @map("is_public")
+}

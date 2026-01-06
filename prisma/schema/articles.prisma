@@ -1,0 +1,22 @@
+model Articles {
+  id               Int                @id @default(autoincrement())
+  profile          Profile            @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  profileId        Int
+  title            String
+  description      String
+  type             String             @default("article")
+  totalLikes       Int                @default(0) @map("total_likes")
+  totalViews       Int                @default(0) @map("total_views")
+  createdAt        DateTime           @default(now()) @map("created_at")
+  transport        Transport          @relation(fields: [transportId], references: [id])
+  transportId      Int                @map("transport_id")
+  header           Header             @relation(fields: [headerId], references: [id])
+  headerId         Int                @map("header_id")
+  isPublic         Boolean            @map("is_public")
+  articlesImages   ArticleImages[]
+  userArticleLikes UserArticleLikes[]
+  userArticleViews UserArticleViews[]
+  articleComments  ArticleComments[]
+  mileage          Int?
+  spent            Int?
+}

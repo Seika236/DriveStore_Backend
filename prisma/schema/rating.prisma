@@ -1,0 +1,11 @@
+model Rating {
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId    Int      @map("user_id")
+  listing   Listings @relation(fields: [listingId], references: [id])
+  listingId Int      @map("listing_id")
+  rating    Int
+  comment   String?
+
+  @@id([userId, listingId])
+  @@map("rating")
+}

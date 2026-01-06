@@ -1,0 +1,9 @@
+model Properties {
+  id          Int      @id @default(autoincrement())
+  title       String
+  description String
+  listing     Listings @relation(fields: [listingId], references: [id], onDelete: Cascade)
+  listingId   Int      @map("listing_id")
+
+  @@map("properties")
+}

@@ -1,0 +1,9 @@
+model Favorites {
+  listing   Listings @relation(fields: [listingId], references: [id], onDelete: Cascade)
+  listingId Int      @map("listing_id")
+  User      User?    @relation(fields: [userId], references: [id])
+  userId    Int      @map("user_id")
+
+  @@id([userId, listingId])
+  @@map("favorites")
+}

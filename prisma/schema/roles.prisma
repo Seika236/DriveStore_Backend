@@ -1,0 +1,15 @@
+model Role {
+  id   Int      @id @default(autoincrement())
+  name EnumRole @default(USER)
+  user User[]
+
+  @@map("role")
+}
+
+enum EnumRole {
+  ADMIN
+  USER
+  MANAGER
+
+  @@map("enum_role")
+}

@@ -1,0 +1,9 @@
+model UserArticleLikes {
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId    Int      @map("user_id")
+  article   Articles @relation(fields: [articleId], references: [id])
+  articleId Int      @map("article_id")
+
+  @@id([userId, articleId])
+  @@map("user_article_likes")
+}

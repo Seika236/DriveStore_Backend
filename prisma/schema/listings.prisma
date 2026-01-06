@@ -1,0 +1,26 @@
+model Listings {
+  id               Int                @id @default(autoincrement())
+  name             String
+  telephone        String
+  city             String
+  createdAt        DateTime           @default(now())
+  price            Int
+  description      String?
+  category         Categories         @relation(fields: [categoryId], references: [id])
+  categoryId       Int                @map("category_id")
+  type             Types              @relation(fields: [typeId], references: [id])
+  typeId           Int                @map("type_id")
+  rating           Rating[]
+  rooms            Rooms[]
+  brand            Brands             @relation(fields: [brandId], references: [id])
+  brandId          Int                @map("brand_id")
+  picture          LisitngImages[]
+  property         Properties[]
+  userListingViews UserListingViews[]
+  favorits         Favorites[]
+  announcements    Announcements[]
+
+  views Int @default(0)
+
+  @@map("listings")
+}

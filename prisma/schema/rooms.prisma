@@ -1,0 +1,14 @@
+model Rooms {
+  id        Int        @id() @default(autoincrement())
+  buyer     User       @relation("BuyerRelation", fields: [buyerId], references: [id])
+  buyerId   Int        @map("buyer_id")
+  seller    User       @relation("SellerRelation", fields: [sellerId], references: [id])
+  sellerId  Int        @map("seller_id")
+  listing   Listings   @relation(fields: [listingId], references: [id], onDelete: Cascade)
+  listingId Int        @map("listing_id")
+  createdAt DateTime   @default(now())
+  messages  Messages[]
+
+  @@unique([buyerId, listingId, sellerId])
+  @@map("rooms")
+}
