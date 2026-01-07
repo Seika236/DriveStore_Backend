@@ -5,7 +5,7 @@
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)
 ![Redis](https://img.shields.io/badge/redis-%23DD0031.svg?style=for-the-badge&logo=redis&logoColor=white)
 
-Серверная часть веб-приложения для продажи автомобилей (аналог **Авто.ру**).
+Серверная часть Fullstack-платформы **Drive Store**. Современное веб-приложение для покупки и продажи автомобилей, построенное с акцентом на производительность, строгую типизацию и масштабируемость.
 
 ---
 
@@ -19,6 +19,7 @@
 | **Auth** | Passport.js (Local), Session-based auth, Redis |
 | **Security** | Bcrypt (Hashing), Class-validator |
 | **Mailing** | Nodemailer (@nestjs-modules/mailer) |
+| **Infrastructure** | Docker, Docker Compose |
 
 ---
 
